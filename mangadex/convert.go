@@ -59,7 +59,7 @@ func convertChapters(ca []api.ChapterData, groupMap map[string]api.GroupData) Ch
 func convertCovers(coverBaseURL string, mangaID string, co []api.CoverData) PathList {
 	result := make(PathList, 0)
 	for _, info := range co {
-		url := strings.Join([]string{coverBaseURL, mangaID, info.Attributes.FileName}, "/")
+		url := strings.Join([]string{strings.TrimSuffix(coverBaseURL, "/"), mangaID, info.Attributes.FileName}, "/")
 		result = append(result, Path{
 			DataURL:           url,
 			ImageIdentifier:   0,
@@ -74,8 +74,8 @@ func convertCovers(coverBaseURL string, mangaID string, co []api.CoverData) Path
 func convertChapter(ch *Chapter, ah *api.AtHome) PathList {
 	result := make(PathList, 0)
 	for i := range ah.Chapter.Data {
-		dataURL := strings.Join([]string{ah.BaseURL, "data", ah.Chapter.Hash, ah.Chapter.Data[i]}, "/")
-		dataSaverURL := strings.Join([]string{ah.BaseURL, "data-saver", ah.Chapter.Hash, ah.Chapter.DataSaver[i]}, "/")
+		dataURL := strings.Join([]string{strings.TrimSuffix(ah.BaseURL, "/"), "data", ah.Chapter.Hash, ah.Chapter.Data[i]}, "/")
+		dataSaverURL := strings.Join([]string{strings.TrimSuffix(ah.BaseURL, "/"), "data-saver", ah.Chapter.Hash, ah.Chapter.DataSaver[i]}, "/")
 		result = append(result, Path{
 			DataURL:           dataURL,
 			DataSaverURL:      dataSaverURL,
